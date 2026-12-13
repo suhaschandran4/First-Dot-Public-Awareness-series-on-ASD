@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 30-second bystander</title>
+<meta name="claude:search" content="A public response practice page with five made-up everyday moments in India, at a supermarket, on a bus, at a wedding, in a hospital waiting room and at a restaurant, where someone autistic is in distress or communicating differently. Visitors choose what they would do and get short feedback, then get a five-step rule they can send on WhatsApp. Paper colours with a dark summary panel, part of the First dot series.">
+<meta name="description" content="Five everyday moments in public, from a supermarket to a wedding. What would you do in the first 30 seconds when someone is in distress?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The 30-second bystander: First dot">
+<meta property="og:description" content="Five everyday moments in public, from a supermarket to a wedding. What would you do in the first 30 seconds when someone is in distress?">
+<meta property="og:url" content="https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/bystander.html">
+<meta property="og:image" content="https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lab.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="fd-top" aria-label="First dot"><div class="fd-row"><span class="fd-lg"><img src="sjmc.png" alt="St. John's Medical College logo"><img src="tya.png" alt="TYA Programme logo"></span><a class="fd-home" href="index.html"><svg class="kol-mark" viewBox="-34 -34 68 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle r="6.5"/><circle cx="15" r="6.5"/><circle cx="-15" r="6.5"/><circle cy="15" r="6.5"/><circle cy="-15" r="6.5"/><g fill="currentColor" stroke="none" opacity=".45"><circle cx="15" cy="15" r="1.8"/><circle cx="-15" cy="15" r="1.8"/><circle cx="15" cy="-15" r="1.8"/><circle cx="-15" cy="-15" r="1.8"/><circle cx="30" r="1.8"/><circle cx="-30" r="1.8"/><circle cy="30" r="1.8"/><circle cy="-30" r="1.8"/></g></svg><span><b>First dot</b><i>autism, from the very start</i></span></a></div></nav>
+<main id="main" class="wrap">
+
+<p class="when">First dot, Wednesday 3 February</p>
+<h1>The 30-second bystander</h1>
+<p class="lede">Most people who see a child or adult in distress in public want to help, and freeze. Here are five everyday moments. What would you do in the first 30 seconds?</p>
+<div class="stack" id="quiz"></div>
+<div class="dark" id="rule" style="margin-top:28px">
+ <h2 style="margin-top:0;color:#F3EDE5">The 30-second rule</h2>
+ <ol style="margin:16px 0 0;padding-left:22px;display:grid;gap:8px;font-size:18px">
+  <li>Don&rsquo;t stare.</li>
+  <li>Don&rsquo;t film, and don&rsquo;t share.</li>
+  <li>Offer help once, quietly, then step back.</li>
+  <li>Make space, and lower the noise if you can.</li>
+  <li>Speak to the person, not about them.</li>
+ </ol>
+ <div class="row"><a class="btn" id="send" href="https://wa.me/" style="background:#E3A23C;color:#24201D">Send the rule on WhatsApp</a></div>
+</div>
+<p class="note">Every person and every family is different. When in doubt, ask the parent, or the person, what helps. The people in these moments are made up.</p>
+
+</main>
+<footer class="fd-foot">
+ <a class="btn light" href="index.html">More from First dot</a><br>
+ <div class="fd-logos" role="img" aria-label="St. John's Medical College and the TYA Programme"><img src="sjmc.png" alt=""><span></span><img src="tya.png" alt=""></div>
+ <p>Child and Adolescent Psychiatry Unit, St. John's Medical College<br>Teenagers and Young Adults with Autism (TYA) Programme, St. John's Research Institute, Bengaluru<br>Write to us: <a href="mailto:tya.stjohns@gmail.com">tya.stjohns@gmail.com</a></p>
+ <p style="margin-top:12px;font-family:Lora,Georgia,serif;font-style:italic;font-size:16px;color:#2B2522">We&rsquo;ve spent years teaching autistic children about the world. Now it&rsquo;s time to teach the world about them.</p>
+</footer>
+<script>
+{
+const SITE='https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function quiz(root,Q,done){
+ root.innerHTML=Q.map((x,i)=>'<div class="card q"><h3>'+x.h+'</h3>'+(x.p?'<p class="sec-p">'+x.p+'</p>':'')+'<div class="opts">'+x.o.map((o,j)=>'<button type="button" class="opt" data-q="'+i+'" data-o="'+j+'">'+esc(o[0])+'</button>').join('')+'</div><p class="fb" aria-live="polite"></p></div>').join('');
+ const got=new Set();
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('.opt'); if(!b)return;
+  const i=+b.dataset.q,j=+b.dataset.o,o=Q[i].o[j],box=b.closest('.q');
+  if(!Q[i].multi)box.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','no'));
+  b.classList.add(o[1]?'ok':'no');
+  box.querySelector('.fb').innerHTML=(o[1]?'<b>Yes.</b> ':'<b>Not quite.</b> ')+o[2];
+  if(o[1])got.add(i);
+  if(done&&got.size===Q.length)done();
+ });
+}
+
+const Q=[
+ {h:'1. At the supermarket',p:'A boy of about eight is on the floor near the billing counter, hands over his ears, crying loudly. His mother is trying to pay. People are staring.',o:[
+  ['Tell the mother he needs more discipline.',0,'This is distress, not bad behaviour, and blame makes a hard moment harder.'],
+  ['Ask her quietly, &ldquo;Can I help, or would you like some space?&rdquo; Then step back.',1,'One quiet offer, and respect for her answer.'],
+  ['Move closer to see what&rsquo;s happening.',0,'A crowd adds noise and pressure. Give space.'],
+  ['Start recording on your phone.',0,'Distress is not content. Filming can follow a family for years.']]},
+ {h:'2. On a crowded bus',p:'A young man is rocking and humming loudly. Some passengers are laughing at him.',o:[
+  ['Laugh along. It&rsquo;s harmless.',0,'It isn&rsquo;t harmless to him. Humming and rocking can help someone stay calm.'],
+  ['Ask him to stop making noise.',0,'He may need the movement and the sound to manage the journey.'],
+  ['Don&rsquo;t stare, and if others are mocking him, say calmly, &ldquo;Let him be.&rdquo;',1,'A calm word from one stranger changes the whole bus.'],
+  ['Ask the conductor to make him get off.',0,'He has as much right to the bus as anyone.']]},
+ {h:'3. At a wedding',p:'A little girl screams every time the drums start. Relatives tell her parents to &ldquo;just make her sit.&rdquo;',o:[
+  ['Agree with the relatives. She has to learn.',0,'Loud sound can hurt. Learning comes later, in calmer moments.'],
+  ['Help the parents find a quieter room, or offer to go with them.',1,'Distance from the noise, with someone she trusts.'],
+  ['Ask the drummers to stop for everyone.',0,'Kind, but ask the parents first. A quieter room may be what they want.']]},
+ {h:'4. In a hospital waiting room',p:'A teenager keeps walking up and down, flapping his hands. A man complains loudly.',o:[
+  ['Agree with the man.',0,'Walking and flapping may be how he copes with the wait.'],
+  ['Make room, and say to the man, &ldquo;He isn&rsquo;t hurting anyone.&rdquo;',1,'You&rsquo;ve protected his space and his dignity.'],
+  ['Ask the teenager to sit down.',0,'Sitting still can be the hardest thing in a noisy room.']]},
+ {h:'5. At a restaurant',p:'A girl of about ten points at the menu instead of speaking when the waiter asks for her order.',o:[
+  ['Wait, and let her point to order.',1,'Pointing is ordering. Speaking isn&rsquo;t the only way to communicate.'],
+  ['Ask her father to order for her.',0,'She&rsquo;s already ordering. Wait for her.'],
+  ['Tell her to say it properly.',0,'Pressure to speak can make speaking harder.']]}];
+quiz(document.getElementById('quiz'),Q);
+const t='The 30-second rule, when someone is in distress in public: Don’t stare. Don’t film or share. Offer help once, quietly, then step back. Make space. Speak to the person, not about them. First dot, St. John’s Medical College: '+SITE+'bystander.html';
+document.getElementById('send').href='https://wa.me/?text='+encodeURIComponent(t);
+
+}
+</script>
+</body>
+</html>

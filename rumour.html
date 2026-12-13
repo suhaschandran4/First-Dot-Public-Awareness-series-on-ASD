@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The rumour lab</title>
+<meta name="claude:search" content="An interactive page that shows a made-up family WhatsApp forward changing step by step, from a fair question into a harmful rumour about phones and autism. Visitors step through each forward, learn six warning signs of health misinformation, try spotting them in three short messages and get a checklist for before they forward. Paper colours with a dark phone screen, part of the First dot series.">
+<meta name="description" content="Watch one worried message change as it is forwarded, and learn six warning signs to check before you forward anything about a child's health.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The rumour lab: First dot">
+<meta property="og:description" content="Watch one worried message change as it is forwarded, and learn six warning signs to check before you forward anything about a child's health.">
+<meta property="og:url" content="https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/rumour.html">
+<meta property="og:image" content="https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lab.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="fd-top" aria-label="First dot"><div class="fd-row"><span class="fd-lg"><img src="sjmc.png" alt="St. John's Medical College logo"><img src="tya.png" alt="TYA Programme logo"></span><a class="fd-home" href="index.html"><svg class="kol-mark" viewBox="-34 -34 68 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle r="6.5"/><circle cx="15" r="6.5"/><circle cx="-15" r="6.5"/><circle cy="15" r="6.5"/><circle cy="-15" r="6.5"/><g fill="currentColor" stroke="none" opacity=".45"><circle cx="15" cy="15" r="1.8"/><circle cx="-15" cy="15" r="1.8"/><circle cx="15" cy="-15" r="1.8"/><circle cx="-15" cy="-15" r="1.8"/><circle cx="30" r="1.8"/><circle cx="-30" r="1.8"/><circle cy="30" r="1.8"/><circle cy="-30" r="1.8"/></g></svg><span><b>First dot</b><i>autism, from the very start</i></span></a></div></nav>
+<main id="main" class="wrap">
+
+<p class="when">First dot, Wednesday 6 January</p>
+<h1>The rumour lab</h1>
+<p class="lede">Watch one worried message change as it is forwarded. Then learn to spot the signs before you forward anything about a child&rsquo;s health.</p>
+
+<style>
+.phone{margin-top:26px;background:var(--floor);border-radius:28px;padding:18px;color:var(--flour);max-width:440px}
+.phone .bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#CDC4B9;padding:2px 6px 12px;border-bottom:1px solid rgba(243,237,229,.14)}
+.chat{min-height:210px;padding:18px 4px 6px}
+.from{font-size:13.5px;color:#E3A23C;margin-bottom:6px}
+.fwd{font-size:12.5px;font-style:italic;color:#B5AA9E;margin-bottom:4px}
+.bub{background:#3A332E;border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:17px;line-height:1.45}
+.bub mark{background:rgba(227,162,60,.32);color:inherit;border-radius:4px;padding:0 2px}
+.what{margin-top:16px;padding:14px 16px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--rule);max-width:440px}
+.what b{display:block;font-family:Lora,Georgia,serif;font-size:18px;margin-bottom:4px}
+.steps{display:flex;gap:6px;align-items:center}
+.steps i{width:9px;height:9px;border-radius:50%;background:#5A514A}
+.steps i.on{background:#E3A23C}
+.know{margin-top:22px}
+.signs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.signs li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:start;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--rule)}
+.signs li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:600 15px Lora,Georgia,serif}
+.signs b{display:block}
+.signs span{color:var(--ink2);font-size:15.5px}
+.msg{font-family:Lora,Georgia,serif;font-size:19px;padding:14px 16px;border-radius:4px 16px 16px 16px;background:#F1EAE0;margin-top:10px}
+.check{margin:16px 0 0;padding-left:22px;display:grid;gap:8px}
+</style>
+<div class="phone" aria-label="A forwarded message, step by step">
+ <div class="bar"><span>Family group</span><span class="steps" id="dots" aria-hidden="true"></span></div>
+ <div class="chat" id="chat" aria-live="polite"></div>
+</div>
+<div class="what" id="what" aria-live="polite"></div>
+<div class="row"><button class="btn light" id="back" type="button">Back</button><button class="btn" id="next" type="button">Next forward</button></div>
+<div class="dark know" id="know" hidden>
+ <h3>What we actually know</h3>
+ <p class="sec-p">There&rsquo;s no evidence that phones cause autism. Less screen time and more talking and play are good for every young child. But if a child isn&rsquo;t talking or pointing, the right step is an assessment, not waiting.</p>
+</div>
+
+<h2>Six warning signs</h2>
+<p class="sec-p">Each forward in the story added one. Look for them in any health message.</p>
+<ol class="signs">
+ <li><div><b>A &ldquo;maybe&rdquo; turns into a fact</b><span>&ldquo;Might affect&rdquo; quietly becomes &ldquo;causes&rdquo;.</span></div></li>
+ <li><div><b>One story is used as proof</b><span>&ldquo;My neighbour&rsquo;s son&hellip;&rdquo; is a story, not evidence.</span></div></li>
+ <li><div><b>Someone important, but unnamed</b><span>&ldquo;Doctors say&rdquo; or &ldquo;experts confirm&rdquo;, with no name or source.</span></div></li>
+ <li><div><b>A cure, or a number that sounds too good</b><span>&ldquo;100% cure in 3 months.&rdquo; Real advice rarely promises that.</span></div></li>
+ <li><div><b>It tells you to wait, or to stop treatment</b><span>The most harmful kind, because it costs a child time.</span></div></li>
+ <li><div><b>Pressure to forward</b><span>&ldquo;Share before it&rsquo;s deleted&rdquo; is pressure, not information.</span></div></li>
+</ol>
+
+<h2>Try it</h2>
+<p class="sec-p">Which warning signs can you see? Some messages have more than one.</p>
+<div class="stack" id="quiz"></div>
+
+<h2>Before you forward</h2>
+<div class="card" style="margin-top:18px">
+ <ol class="check">
+  <li>Who actually said this, and can you check it?</li>
+  <li>Is one person&rsquo;s story being used as proof?</li>
+  <li>Does it promise a cure, or a result that sounds too good?</li>
+  <li>Does it tell a parent to wait, or to stop what a doctor advised?</li>
+  <li>Would you be comfortable if the parent of an autistic child read it?</li>
+ </ol>
+ <p class="pull" style="font-size:21px">If you&rsquo;re not sure, don&rsquo;t forward it. Forward the truth instead.</p>
+ <div class="row"><a class="btn" href="index.html#five-true-things">Five true things</a></div>
+</div>
+<p class="note">The messages here are made up, but each one is built from rumours families tell us they have heard. On vaccines: the World Health Organization says <a href="https://www.who.int/westernpacific/news/item/24-09-2025-who-statement-on-autism-related-issues">a robust, extensive evidence base shows childhood vaccines do not cause autism</a>.</p>
+
+</main>
+<footer class="fd-foot">
+ <a class="btn light" href="index.html">More from First dot</a><br>
+ <div class="fd-logos" role="img" aria-label="St. John's Medical College and the TYA Programme"><img src="sjmc.png" alt=""><span></span><img src="tya.png" alt=""></div>
+ <p>Child and Adolescent Psychiatry Unit, St. John's Medical College<br>Teenagers and Young Adults with Autism (TYA) Programme, St. John's Research Institute, Bengaluru<br>Write to us: <a href="mailto:tya.stjohns@gmail.com">tya.stjohns@gmail.com</a></p>
+ <p style="margin-top:12px;font-family:Lora,Georgia,serif;font-style:italic;font-size:16px;color:#2B2522">We&rsquo;ve spent years teaching autistic children about the world. Now it&rsquo;s time to teach the world about them.</p>
+</footer>
+<script>
+{
+const SITE='https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function quiz(root,Q,done){
+ root.innerHTML=Q.map((x,i)=>'<div class="card q"><h3>'+x.h+'</h3>'+(x.p?'<p class="sec-p">'+x.p+'</p>':'')+'<div class="opts">'+x.o.map((o,j)=>'<button type="button" class="opt" data-q="'+i+'" data-o="'+j+'">'+esc(o[0])+'</button>').join('')+'</div><p class="fb" aria-live="polite"></p></div>').join('');
+ const got=new Set();
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('.opt'); if(!b)return;
+  const i=+b.dataset.q,j=+b.dataset.o,o=Q[i].o[j],box=b.closest('.q');
+  if(!Q[i].multi)box.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','no'));
+  b.classList.add(o[1]?'ok':'no');
+  box.querySelector('.fb').innerHTML=(o[1]?'<b>Yes.</b> ':'<b>Not quite.</b> ')+o[2];
+  if(o[1])got.add(i);
+  if(done&&got.size===Q.length)done();
+ });
+}
+
+const H=[
+ {f:'Priya',fw:'',t:'I read somewhere that too much phone time <mark>might</mark> affect how small children learn to talk. Has anyone heard about this?',w:['The start','A fair question, with a &ldquo;might&rdquo; in it.']},
+ {f:'Priya&rsquo;s aunt',fw:'Forwarded',t:'Phone time affects how children talk. <mark>My neighbour&rsquo;s son stopped talking because of the phone.</mark>',w:['Forward 1','The &ldquo;might&rdquo; is gone, and one family&rsquo;s story is now being used as proof.']},
+ {f:'The family group',fw:'Forwarded',t:'<mark>Doctors say</mark> phones cause autism. Please share with all parents.',w:['Forward 2','&ldquo;Doctors say&rdquo;, but no doctor is named. A worry about talking has become a claim about autism.']},
+ {f:'A friend of a friend',fw:'Forwarded many times',t:'A famous doctor in Delhi has proved phones cause autism. <mark>Take the phone away and it goes away in 3 months. 100% cure!!</mark>',w:['Forward 3','Now there&rsquo;s a cure, a number and a lot of exclamation marks. Real medical advice rarely promises 100%.']},
+ {f:'Unknown',fw:'Forwarded many times',t:'<mark>Don&rsquo;t take your child to a doctor for late talking. Just stop the phone and wait.</mark> Forward to 10 groups before this gets deleted!!',w:['Forward 4','The most harmful change: it now tells parents to wait, and pushes you to forward.']}];
+let k=0;const chat=document.getElementById('chat'),what=document.getElementById('what'),dots=document.getElementById('dots'),back=document.getElementById('back'),next=document.getElementById('next'),know=document.getElementById('know');
+dots.innerHTML=H.map(()=>'<i></i>').join('');
+function show(){const h=H[k];chat.innerHTML='<p class="from">'+h.f+'</p>'+(h.fw?'<p class="fwd">'+h.fw+'</p>':'')+'<p class="bub">'+h.t+'</p>';
+ what.innerHTML='<b>'+h.w[0]+'</b>'+h.w[1];dots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i<=k));
+ back.disabled=k===0;next.textContent=k===H.length-1?'Start again':'Next forward';if(k===H.length-1)know.hidden=false}
+back.addEventListener('click',()=>{if(k>0){k--;show()}});
+next.addEventListener('click',()=>{k=k===H.length-1?0:k+1;show()});
+show();
+const Q=[
+ {h:'&ldquo;This herbal oil cured my nephew&rsquo;s autism in 2 weeks!! Call this number to order.&rdquo;',multi:1,o:[
+  ['A cure, or a number that sounds too good',1,'No oil, diet or injection cures autism. A &ldquo;cure&rdquo; plus a number to buy from is a red flag.'],
+  ['One story is used as proof',1,'One nephew is a story, not evidence.'],
+  ['Pressure to forward',0,'There&rsquo;s no forwarding pressure here. Look at what it promises, and what it&rsquo;s selling.']]},
+ {h:'&ldquo;Experts confirm vaccines cause autism. Share before it&rsquo;s banned!&rdquo;',multi:1,o:[
+  ['Someone important, but unnamed',1,'&ldquo;Experts&rdquo; with no names. The World Health Organization says a large body of evidence shows childhood vaccines don&rsquo;t cause autism.'],
+  ['Pressure to forward',1,'&ldquo;Share before it&rsquo;s banned&rdquo; is pressure, not information.'],
+  ['A cure, or a number that sounds too good',0,'No cure here. Look at who is speaking, and how it wants to spread.']]},
+ {h:'&ldquo;My doctor said boys talk late, so we&rsquo;re waiting till he&rsquo;s 4. Don&rsquo;t worry so much!&rdquo;',multi:1,o:[
+  ['It tells you to wait',1,'Even kind, real advice can delay help. If a two-year-old isn&rsquo;t talking, ask for an assessment now.'],
+  ['A cure, or a number that sounds too good',0,'No cure here. The risk is the waiting.'],
+  ['Pressure to forward',0,'No pressure to forward. The risk is the waiting.']]}];
+quiz(document.getElementById('quiz'),Q);
+
+}
+</script>
+</body>
+</html>

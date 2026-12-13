@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The second sentence</title>
+<meta name="claude:search" content="A page about what to say when someone tells you their child is autistic. It shows six common first reactions beside kinder second sentences with a short reason for each, three everyday moments to practise choosing a reply, and a pledge to change one sentence that can be sent on WhatsApp. Paper colours with white cards, part of the First dot series.">
+<meta name="description" content="What to say after someone tells you their child is autistic: six sentences to swap, three moments to practise, and one sentence to change.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The second sentence: First dot">
+<meta property="og:description" content="What to say after someone tells you their child is autistic: six sentences to swap, three moments to practise, and one sentence to change.">
+<meta property="og:url" content="https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/second.html">
+<meta property="og:image" content="https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lab.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="fd-top" aria-label="First dot"><div class="fd-row"><span class="fd-lg"><img src="sjmc.png" alt="St. John's Medical College logo"><img src="tya.png" alt="TYA Programme logo"></span><a class="fd-home" href="index.html"><svg class="kol-mark" viewBox="-34 -34 68 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle r="6.5"/><circle cx="15" r="6.5"/><circle cx="-15" r="6.5"/><circle cy="15" r="6.5"/><circle cy="-15" r="6.5"/><g fill="currentColor" stroke="none" opacity=".45"><circle cx="15" cy="15" r="1.8"/><circle cx="-15" cy="15" r="1.8"/><circle cx="15" cy="-15" r="1.8"/><circle cx="-15" cy="-15" r="1.8"/><circle cx="30" r="1.8"/><circle cx="-30" r="1.8"/><circle cy="30" r="1.8"/><circle cy="-30" r="1.8"/></g></svg><span><b>First dot</b><i>autism, from the very start</i></span></a></div></nav>
+<main id="main" class="wrap">
+
+<p class="when">First dot, Wednesday 20 January</p>
+<h1>The second sentence</h1>
+<p class="lede">When someone tells you their child is autistic, your first words come out on their own. The second sentence is the one they&rsquo;ll remember.</p>
+
+<style>
+.pairs{display:grid;gap:12px;margin-top:22px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 18px;padding:18px 20px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--rule)}
+.pair s{color:var(--muted);text-decoration-thickness:1px;font-family:Lora,Georgia,serif;font-size:18px}
+.pair q{font-family:Lora,Georgia,serif;font-size:19px;font-weight:600;quotes:"\201C" "\201D"}
+.pair .why{grid-column:1/-1;font-size:15px;color:var(--ink2)}
+.lab{font-size:13px;color:var(--muted);display:block;margin-bottom:2px}
+.pledge label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--rule);cursor:pointer;min-height:48px}
+.pledge input{margin-top:5px;width:18px;height:18px;accent-color:#2B2522}
+.pledge label:has(input:checked){box-shadow:inset 0 0 0 2px var(--ink)}
+@media (max-width:620px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<h2>Swap the sentence</h2>
+<div class="pairs" id="pairs"></div>
+
+<h2>Practise</h2>
+<p class="sec-p">Three everyday moments. What would you say?</p>
+<div class="stack" id="quiz"></div>
+
+<h2>Change one sentence</h2>
+<p class="sec-p">Pick one sentence you&rsquo;ll stop saying, and send your swap to two people. On 2 April we&rsquo;ll ask everyone to change one sentence.</p>
+<div class="stack pledge" id="pledge" role="radiogroup" aria-label="The sentence you'll change"></div>
+<div class="row"><a class="btn" id="send" href="https://wa.me/">Send my sentence on WhatsApp</a></div>
+<p class="note">The people in these moments are made up. When in doubt, ask the family what they&rsquo;d find helpful.</p>
+
+</main>
+<footer class="fd-foot">
+ <a class="btn light" href="index.html">More from First dot</a><br>
+ <div class="fd-logos" role="img" aria-label="St. John's Medical College and the TYA Programme"><img src="sjmc.png" alt=""><span></span><img src="tya.png" alt=""></div>
+ <p>Child and Adolescent Psychiatry Unit, St. John's Medical College<br>Teenagers and Young Adults with Autism (TYA) Programme, St. John's Research Institute, Bengaluru<br>Write to us: <a href="mailto:tya.stjohns@gmail.com">tya.stjohns@gmail.com</a></p>
+ <p style="margin-top:12px;font-family:Lora,Georgia,serif;font-style:italic;font-size:16px;color:#2B2522">We&rsquo;ve spent years teaching autistic children about the world. Now it&rsquo;s time to teach the world about them.</p>
+</footer>
+<script>
+{
+const SITE='https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function quiz(root,Q,done){
+ root.innerHTML=Q.map((x,i)=>'<div class="card q"><h3>'+x.h+'</h3>'+(x.p?'<p class="sec-p">'+x.p+'</p>':'')+'<div class="opts">'+x.o.map((o,j)=>'<button type="button" class="opt" data-q="'+i+'" data-o="'+j+'">'+esc(o[0])+'</button>').join('')+'</div><p class="fb" aria-live="polite"></p></div>').join('');
+ const got=new Set();
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('.opt'); if(!b)return;
+  const i=+b.dataset.q,j=+b.dataset.o,o=Q[i].o[j],box=b.closest('.q');
+  if(!Q[i].multi)box.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','no'));
+  b.classList.add(o[1]?'ok':'no');
+  box.querySelector('.fb').innerHTML=(o[1]?'<b>Yes.</b> ':'<b>Not quite.</b> ')+o[2];
+  if(o[1])got.add(i);
+  if(done&&got.size===Q.length)done();
+ });
+}
+
+const P=[
+ ['But he looks completely normal.','Thank you for telling me.','Autism doesn&rsquo;t have a look. Doubt makes parents defend their child instead of feeling heard.'],
+ ['What caused it?','How are you all doing?','It&rsquo;s nobody&rsquo;s fault, and &ldquo;what caused it&rdquo; can sound like blame.'],
+ ['Will she ever be normal?','What does she love doing?','Start from who she is today.'],
+ ['Are you doing enough therapy?','Is there something I can take off your plate?','Parents hear judgement. Practical help lands better.'],
+ ['Don’t worry, he’ll grow out of it.','Can I come with you to the next appointment?','Autism is lifelong. Easy reassurance can sound like you weren&rsquo;t listening.'],
+ ['I feel so sorry for you.','I&rsquo;m here, and I&rsquo;m not going anywhere.','Pity puts distance between you. Staying close helps.']];
+document.getElementById('pairs').innerHTML=P.map(p=>'<div class="pair"><div><span class="lab">Instead of</span><s>'+esc(p[0])+'</s></div><div><span class="lab">Try</span><q>'+p[1]+'</q></div><p class="why">'+p[2]+'</p></div>').join('');
+const Q=[
+ {h:'At a family function, your cousin says: &ldquo;The doctors say Meera is autistic.&rdquo;',o:[
+  ['Are you sure? She seems fine to me.',0,'It may feel kind, but it asks the parent to prove it.'],
+  ['Thank you for telling me. How are you doing?',1,'You&rsquo;ve listened first, and asked about them.'],
+  ['Which side of the family does it come from?',0,'It turns news into a search for blame.']]},
+ {h:'A colleague mentions her son&rsquo;s diagnosis. She looks tired.',o:[
+  ['Maybe it&rsquo;s all the screen time at home.',0,'It&rsquo;s blame, and phones haven&rsquo;t been shown to cause autism.'],
+  ['Is there one thing I could help with this week?',1,'Small, specific help is easy to say yes to.'],
+  ['My friend&rsquo;s son was cured with a special diet.',0,'Autism isn&rsquo;t cured by diets, and this can send a family after false hope.']]},
+ {h:'Your neighbour&rsquo;s autistic son is visiting. He doesn&rsquo;t answer when you say hello.',o:[
+  ['Tell him to say hello properly.',0,'Pushing a greeting can make it harder.'],
+  ['Say hello anyway, give him time, and ask his parent what he enjoys.',1,'He may answer later, or in another way. Either way, he&rsquo;s welcome.'],
+  ['Ignore him so he doesn&rsquo;t feel awkward.',0,'Being ignored isn&rsquo;t the same as being given space.']]}];
+quiz(document.getElementById('quiz'),Q);
+const pl=document.getElementById('pledge'),send=document.getElementById('send');
+pl.innerHTML=P.map((p,i)=>'<label><input type="radio" name="s" value="'+i+'"'+(i===0?' checked':'')+'><span>Instead of <b>&ldquo;'+esc(p[0])+'&rdquo;</b>, I&rsquo;ll say <b>&ldquo;'+p[1]+'&rdquo;</b></span></label>').join('');
+const plain=s=>{const d=document.createElement('div');d.innerHTML=s;return d.textContent};
+function upd(){const i=+(pl.querySelector('input:checked')||{value:0}).value;
+ const t='I’m changing one sentence. Instead of “'+P[i][0]+'”, I’ll say “'+plain(P[i][1])+'”. Which sentence will you change? First dot, from St. John’s Medical College: '+SITE+'second.html';
+ send.href='https://wa.me/?text='+encodeURIComponent(t)}
+pl.addEventListener('change',upd);upd();
+
+}
+</script>
+</body>
+</html>

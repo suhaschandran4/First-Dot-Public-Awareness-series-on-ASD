@@ -1,0 +1,63 @@
+/* Shared look for First dot pieces: paper, ink, rice-flour kolam details */
+@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(lora500.woff2) format('woff2')}
+@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(lora600.woff2) format('woff2')}
+@font-face{font-family:Lora;font-weight:400;font-style:italic;font-display:swap;src:url(lora400i.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(inter400.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(inter600.woff2) format('woff2')}
+:root{color-scheme:light;--paper:#FBF7F1;--card:#fff;--ink:#2B2522;--ink2:#5B5149;--muted:#6B615A;--rule:#E8DFD3;--red:#A5412B;--gold:#E3A23C;--floor:#24201D;--flour:#F3EDE5;--ok:#2E6B3A;--okbg:#E6F1E6;--no:#9A3A2A;--nobg:#F8E7E2}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+p{margin:0}
+a{color:var(--red)}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600}
+.skip:focus{top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* top bar with both logos */
+.fd-top{background:#fff;border-bottom:1px solid var(--rule)}
+.fd-row{max-width:760px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fd-lg{display:flex;align-items:center;gap:12px}
+.fd-lg img{display:block;height:56px;width:auto}
+.fd-home{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;color:var(--ink);text-align:right}
+.fd-home span{display:flex;flex-direction:column;line-height:1.2}
+.fd-home b{font-family:Lora,Georgia,serif;font-weight:600;font-size:17px}
+.fd-home i{font-style:normal;font-size:12.5px;color:var(--muted)}
+@media (max-width:380px){.fd-home i{display:none}}
+
+/* page */
+.wrap{max-width:760px;margin:0 auto;padding:34px 18px 20px}
+.when{font-family:Lora,Georgia,serif;font-style:italic;color:var(--muted);font-size:17px}
+h1{font-size:clamp(34px,6vw,48px);margin-top:6px}
+.lede{font-size:19px;color:var(--ink2);margin-top:14px;max-width:34em}
+h2{font-size:clamp(26px,4vw,32px);margin-top:48px}
+h3{font-size:21px}
+.sec-p{color:var(--ink2);margin-top:10px;max-width:36em}
+.card{background:var(--card);border-radius:18px;box-shadow:0 0 0 1px var(--rule);padding:22px}
+.stack{display:grid;gap:14px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:600 16px Inter,system-ui,sans-serif;text-decoration:none}
+.btn.light{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule)}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{min-height:50px;text-align:left;padding:12px 16px;border-radius:14px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--rule);line-height:1.4}
+.opt:hover{box-shadow:inset 0 0 0 1.5px #cbbfae}
+.opt.ok{background:var(--okbg);box-shadow:inset 0 0 0 2px var(--ok)}
+.opt.no{background:var(--nobg);box-shadow:inset 0 0 0 2px var(--no)}
+.fb{margin-top:12px;min-height:1.6em;color:var(--ink2)}
+.fb b{color:var(--ink)}
+.note{font-size:14.5px;color:var(--muted);margin-top:14px}
+.pull{font-family:Lora,Georgia,serif;font-size:24px;line-height:1.4;margin-top:22px}
+.dark{background:var(--floor);color:var(--flour);border-radius:20px;padding:26px}
+.dark .sec-p,.dark .note{color:#CDC4B9}
+.kol-mark{display:block;width:44px;height:44px;color:var(--ink)}
+
+/* footer with both logos */
+.fd-foot{max-width:760px;margin:40px auto 28px;padding:26px 18px 0;border-top:1px solid var(--rule);text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+.fd-logos{display:inline-flex;align-items:center;gap:16px;margin:18px auto 12px;padding:10px 14px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--rule)}
+.fd-logos img{display:block;height:86px;width:auto}
+.fd-logos span{width:1px;height:62px;background:#D6DCE0}
+.fd-foot .btn{margin-top:4px}
