@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The next ten seconds</title>
+<meta name="claude:search" content="An interactive page of seven made-up everyday moments in India, at a restaurant, on a bus, in a supermarket queue, at a wedding, in a shop, in a hospital waiting room and in a preschool. Each moment pauses, a rice-flour line runs to a dot that stands for you, and you choose what happens in the next ten seconds; the right choice draws a loop around both dots and shows one true thing about autism, a common belief and what you can do. Also first impressions beside second looks, and the rule pause, consider, respond. Dark film panel on paper colours, part of the First dot series.">
+<meta name="description" content="Seven ordinary moments, from a restaurant to a preschool, each paused just before someone responds. That someone is you. Pause, consider, respond.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The next ten seconds: First dot">
+<meta property="og:description" content="Seven ordinary moments, from a restaurant to a preschool, each paused just before someone responds. That someone is you. Pause, consider, respond.">
+<meta property="og:url" content="https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/next.html">
+<meta property="og:image" content="https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lab.css">
+<style>
+[hidden]{display:none!important}
+.player{margin-top:26px;display:grid;gap:14px}
+.screen{background:var(--floor);color:var(--flour);border-radius:22px;padding:20px 22px 18px;box-shadow:0 14px 40px rgba(36,32,29,.16);scroll-margin-top:12px}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.screen .place{margin:0;font-size:25px;color:var(--flour);outline:none}
+.prog{display:flex;gap:0}
+.prog button{width:28px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center;border-radius:50%}
+.prog button::after{content:"";width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8F857B}
+.prog button.on::after{background:var(--flour);box-shadow:none}
+.prog button.at::after{box-shadow:0 0 0 2px #F2C27B}
+.prog button.on.at::after{box-shadow:0 0 0 2px #F2C27B;background:var(--flour)}
+.sbody{margin-top:12px;min-height:8.2em}
+.scene{font:19.5px/1.55 Lora,Georgia,serif}
+.scene+.scene{margin-top:10px}
+.tag{font-size:14px;color:#B5AA9E;margin-bottom:6px}
+.sbtn{margin-top:14px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--flour);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;text-decoration:none;display:inline-flex;align-items:center}
+.sbtn.ghost{background:none;color:var(--flour);box-shadow:inset 0 0 0 1.5px #8F857B;margin-left:6px}
+.paused{display:flex;align-items:center;gap:8px;font-size:14px;color:#CDC4B9;margin-top:12px;opacity:0;transition:opacity .4s .2s}
+.paused::before{content:"";width:9px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor}
+.screen.frozen .paused{opacity:1}
+.screen.played .paused{opacity:0;transition-delay:0s}
+.strip{display:block;width:100%;max-width:560px;height:auto;margin:4px auto 0}
+.strip path{fill:none;stroke:var(--flour);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.strip .ln{transition:stroke-dashoffset 1.3s ease .5s,opacity .4s}
+.screen.frozen .ln{stroke-dashoffset:0}
+.screen.played .ln{opacity:.28}
+.strip .room{stroke:#F2C27B;stroke-width:2.6;transition:stroke-dashoffset 1.8s ease .15s}
+.screen.done .room{stroke-dashoffset:0}
+.strip .d1{fill:var(--flour)}
+.strip .d2{fill:var(--floor);stroke:#F2C27B;stroke-width:3}
+.strip .yl{fill:#CDC4B9;font:19px Inter,system-ui,sans-serif}
+.you{font:italic 400 19px/1.4 Lora,Georgia,serif;color:#F2C27B;opacity:0;transition:opacity .5s 1.7s;margin-top:2px}
+.you span{display:block;font:15px/1.4 Inter,system-ui,sans-serif;color:#E9E1D6;margin-bottom:2px}
+.screen.frozen .you{opacity:1}
+.screen.reset,.screen.reset *{transition:none!important}
+.ask h3{font-size:20px}
+.learn{display:grid;gap:14px}
+.lab{font-size:13px;color:var(--muted);display:block;margin-bottom:2px}
+.learn p{font-size:17px}
+.learn s{color:var(--muted);text-decoration-thickness:1px}
+.looks{display:grid;gap:10px;margin-top:20px}
+.look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:6px 18px;padding:16px 20px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--rule)}
+.look .f{font:18px/1.4 Lora,Georgia,serif;color:var(--muted)}
+.look .s{font:600 18px/1.4 Lora,Georgia,serif}
+.pcr{margin-top:48px}
+.pcr h2{margin-top:0;color:var(--flour)}
+.pcr .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.pcr b{display:block;font:600 24px Lora,Georgia,serif;color:#F2C27B}
+.pcr .three p{margin-top:6px;color:#E9E1D6;font-size:16px}
+@media (max-width:620px){.look{grid-template-columns:minmax(0,1fr)}.pcr .three{grid-template-columns:minmax(0,1fr);gap:12px}.screen{padding:16px 16px 14px}.scene{font-size:18px}.sbody{min-height:10.5em}.screen .place{font-size:22px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="fd-top" aria-label="First dot"><div class="fd-row"><span class="fd-lg"><img src="sjmc.png" alt="St. John's Medical College logo"><img src="tya.png" alt="TYA Programme logo"></span><a class="fd-home" href="index.html"><svg class="kol-mark" viewBox="-34 -34 68 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle r="6.5"/><circle cx="15" r="6.5"/><circle cx="-15" r="6.5"/><circle cy="15" r="6.5"/><circle cy="-15" r="6.5"/><g fill="currentColor" stroke="none" opacity=".45"><circle cx="15" cy="15" r="1.8"/><circle cx="-15" cy="15" r="1.8"/><circle cx="15" cy="-15" r="1.8"/><circle cx="-15" cy="-15" r="1.8"/><circle cx="30" r="1.8"/><circle cx="-30" r="1.8"/><circle cy="30" r="1.8"/><circle cy="-30" r="1.8"/></g></svg><span><b>First dot</b><i>autism, from the very start</i></span></a></div></nav>
+<main id="main" class="wrap">
+
+<p class="when" data-when>First dot</p>
+<h1>The next ten seconds</h1>
+<p class="lede">You may be a stranger in someone&rsquo;s life, but you&rsquo;re still part of their day. Here are seven ordinary moments. Each one pauses just before someone responds, and that someone is you.</p>
+<div class="player">
+ <div class="screen" id="screen">
+  <div class="sbar"><h2 class="place" id="place" tabindex="-1">The restaurant</h2><div class="prog" id="prog" role="group" aria-label="The seven moments"></div></div>
+  <div class="sbody" id="sbody" aria-live="polite"><p class="scene">Loading the first moment&hellip;</p></div>
+  <p class="paused" id="paused">Paused</p>
+  <svg class="strip" viewBox="60 0 520 150" aria-hidden="true">
+   <path class="room" pathLength="1" d="M180 39C230 39 270 48 320 48C370 48 410 39 460 39A36 36 0 0 1 460 111C410 111 370 102 320 102C270 102 230 111 180 111A36 36 0 0 1 180 39Z"/>
+   <path class="ln" pathLength="1" d="M196 75C262 52 380 98 444 75"/>
+   <circle class="d1" cx="180" cy="75" r="8.5"/><circle class="d2" cx="460" cy="75" r="9"/>
+   <text class="yl" x="460" y="144" text-anchor="middle">you</text>
+  </svg>
+  <p class="you" id="you"></p>
+ </div>
+ <div class="card learn" id="learn" hidden></div>
+ <div class="card ask" id="ask">
+  <h3>What happens in the next ten seconds?</h3>
+  <div class="opts" id="opts"></div>
+ </div>
+</div>
+
+<h2 id="second-look">Take a second look</h2>
+<p class="sec-p">First impressions come fast. A second look leaves room for another explanation. None of these is certain, and that&rsquo;s the point.</p>
+<div class="looks">
+ <div class="look"><div><span class="lab">First impression</span><p class="f">He&rsquo;s ignoring me.</p></div><div><span class="lab">Second look</span><p class="s">Maybe he needs another way to communicate.</p></div></div>
+ <div class="look"><div><span class="lab">First impression</span><p class="f">She&rsquo;s being rude.</p></div><div><span class="lab">Second look</span><p class="s">Maybe I&rsquo;ve misunderstood her.</p></div></div>
+ <div class="look"><div><span class="lab">First impression</span><p class="f">That child needs discipline.</p></div><div><span class="lab">Second look</span><p class="s">Maybe something is overwhelming him, or hurting him.</p></div></div>
+ <div class="look"><div><span class="lab">First impression</span><p class="f">He&rsquo;s taking too long.</p></div><div><span class="lab">Second look</span><p class="s">Maybe he needs more time.</p></div></div>
+ <div class="look"><div><span class="lab">First impression</span><p class="f">She doesn&rsquo;t want to belong.</p></div><div><span class="lab">Second look</span><p class="s">Maybe she wants to belong differently.</p></div></div>
+</div>
+
+<div class="dark pcr">
+ <h2>Pause. Consider. Respond.</h2>
+ <div class="three">
+  <div><b>Pause</b><p>Before you judge. Don&rsquo;t stare, and don&rsquo;t film.</p></div>
+  <div><b>Consider</b><p>There may be another explanation.</p></div>
+  <div><b>Respond</b><p>With dignity. Offer help once, quietly. Make space. Speak to the person, not about them.</p></div>
+ </div>
+ <p class="sec-p" style="margin-top:18px">It works whether someone is autistic, has another disability, or is just having a hard day. You don&rsquo;t need to know which.</p>
+ <div class="row"><a class="btn" id="send" href="https://wa.me/" style="background:#E3A23C;color:#24201D">Send it on WhatsApp</a></div>
+</div>
+
+<p class="pull">You don&rsquo;t have to have autism in your family for autism to matter in your life. You live in the same world.</p>
+<div class="card" data-from="2027-02-03" style="margin-top:22px"><p>Run a caf&eacute;, a shop, a clinic or a community hall? <a href="places.html">Get a free counter card for your place</a>, with a one-minute briefing for your team.</p></div>
+<p class="note">Ten seconds isn&rsquo;t a stopwatch. It&rsquo;s the moment before you decide how to respond. The people in these moments are made up. When in doubt, ask the person, or their family, what helps.</p>
+
+</main>
+<footer class="fd-foot">
+ <a class="btn light" href="index.html">More from First dot</a><br>
+ <div class="fd-logos" role="img" aria-label="St. John's Medical College and the TYA Programme"><img src="sjmc.png" alt=""><span></span><img src="tya.png" alt=""></div>
+ <p>Child and Adolescent Psychiatry Unit, St. John's Medical College<br>Teenagers and Young Adults with Autism (TYA) Programme, St. John's Research Institute, Bengaluru<br>Write to us: <a href="mailto:tya.stjohns@gmail.com">tya.stjohns@gmail.com</a></p>
+ <p style="margin-top:12px;font-family:Lora,Georgia,serif;font-style:italic;font-size:16px;color:#2B2522">We&rsquo;ve spent years teaching autistic children about the world. Now it&rsquo;s time to teach the world about them.</p>
+</footer>
+<script src="days.js"></script>
+<script>
+{
+const SITE='https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FDP=window.FD?FD.piece('next.html'):null;
+let LOCKED=false;
+if(FDP){
+ const w=document.querySelector('[data-when]');if(w)w.textContent=(w.dataset.prefix||'')+FD.whenLine(FDP);
+ if(!FD.isLive(FDP)){LOCKED=true;document.title='First dot: opens soon';document.getElementById('main').innerHTML=FD.lockHTML(FDP)}
+}
+if(window.FD&&FD.preview)document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(/^[a-z]+[.]html/.test(h))a.setAttribute('href',FD.link(h))});
+if(!LOCKED){
+
+const M=[
+ {id:'restaurant',place:'The restaurant',role:'You’re the waiter.',next:'You’re the next person he meets.',
+  scene:'Lunchtime, and every table is full. At table six, a teenage boy is holding the menu. You ask what he’d like. He looks at the menu, then at you, then back at the menu. Two other tables are waving for you.',
+  o:[['Ask his father what he wants.',0,'His father says, “He’ll tell you.” But the boy has already put the menu down.'],
+     ['Say, “Take your time,” and look at the menu with him.',1,'He runs a finger down the page and stops at masala dosa. Then he holds up two fingers: one for him, one for his little sister.'],
+     ['Tell him the kitchen is busy, so he’ll need to hurry.',0,'He goes quiet. His mother orders for him, and he eats whatever comes.']],
+  end:'The dosas arrive. He eats slowly, and his sister steals his chutney. Nothing remarkable happens, and that’s the point.',
+  truth:'Speaking isn’t the only way to communicate. Pointing, typing, pictures and gestures all count.',
+  belief:['If he doesn’t speak, he doesn’t understand.','Not speaking isn’t the same as not understanding.'],
+  act:'Give time. Accept pointing. Talk to him, not about him.'},
+ {id:'bus',place:'The bus',role:'You’re sitting next to her.',next:'You’re the next person she meets.',
+  scene:'A packed city bus at eight in the morning. The driver leans on the horn and the conductor shouts the stops. The girl beside you, in a school uniform, presses her hands over her ears and starts to rock. Two boys at the back are laughing.',
+  o:[['Laugh along. It’s only a bit of fun.',0,'She presses her hands harder over her ears and turns to the window. It’s a long way to school.'],
+     ['Ask her to sit still.',0,'She tries. Her breathing gets faster, and the rocking comes back.'],
+     ['Shift over to give her room, and don’t stare. If the laughing goes on, say, “Let her be.”',1,'The boys go quiet. She keeps rocking, more slowly now.']],
+  end:'Three stops later she gets off at her school gate, on time. She’ll never know your name, and that’s fine.',
+  truth:'Sound, light and touch can feel much stronger to some autistic people. A horn can hurt.',
+  belief:['Rocking means something is wrong.','Rocking, humming and other movements can help someone stay calm.'],
+  act:'Give room. Don’t stare. Don’t join in when others laugh.'},
+ {id:'supermarket',place:'The supermarket',role:'You’re next in the queue.',next:'You’re the next person his mother meets.',
+  scene:'Saturday evening. A boy of about eight is on the floor by the billing counter, hands over his ears, crying loudly. His mother is trying to pay and calm him at the same time. The man behind you takes out his phone and starts recording.',
+  o:[['Ask her quietly, “Can I help, or would you like some space?” Then step back.',1,'She says, “Space, please.” You step back, and stand where the man’s phone can’t see her son.'],
+     ['Tell her, “He needs a firm hand.”',0,'She says sorry: to you, to the cashier, to everyone. She’s had a lot of practice saying sorry.'],
+     ['Record it too. People should see this.',0,'Clips like this get forwarded for years. One day his classmates might find it.']],
+  end:'Ten minutes later he’s calmer, in the car. That night his mother tells her husband about the queue. Everyone stared, she says, except one person.',
+  truth:'A meltdown isn’t naughtiness. It’s distress: too much, all at once.',
+  belief:['He needs discipline.','Discipline doesn’t stop distress. Space and less noise can help.'],
+  act:'Don’t stare. Don’t film. Offer help once, then step back.'},
+ {id:'wedding',place:'The wedding',role:'You’re her aunt.',next:'You’re the next person her mother turns to.',
+  scene:'Your cousin’s wedding. Every time the drums and nadaswaram start, your four-year-old niece screams and covers her ears. She has spent the morning lining up the return-gift boxes in one long row. An elderly relative says to her mother, loudly, “This is what happens when mothers go to work.”',
+  o:[['Agree. Children have to learn to sit through these things.',0,'Her mother goes very quiet. She has heard this before, from people she loves.'],
+     ['Ask the band to stop.',0,'The music stops, and the whole hall turns to look at your niece. It’s worth asking her parents what would help first.'],
+     ['Take her and her mother to a quieter room, away from the drums.',1,'In the quiet room she stops screaming and goes back to lining up her boxes. Her mother says, “I’ve been worried about her for a while.”']],
+  end:'You say, “Let’s not wait. I’ll come with you to the paediatrician.” Next month, you do.',
+  truth:'Autism is nobody’s fault. It isn’t caused by parenting, or by a mother going to work.',
+  belief:['It’s bad parenting.','Autism is a difference in how the brain develops. Nobody caused it.'],
+  act:'Skip the blame. Offer a quiet room. If a parent is worried, help them ask early.'},
+ {id:'shop',place:'The shop',role:'You’re behind the counter.',next:'You’re the next person she meets.',
+  scene:'A busy evening at your provision store. A woman in her twenties puts a packet of biscuits on the counter. Without looking at you, she says, “This is the wrong price. The shelf says forty-five.” The customer behind her mutters, “So rude.”',
+  o:[['Tell her to mind her manners.',0,'She says it again, word for word: “The shelf says forty-five.” Now everyone is annoyed, and the shelf still says forty-five.'],
+     ['Check the shelf.',1,'It does say forty-five. You fix the price. She adds, “Aisle three has the same mistake.” It does.'],
+     ['Serve the next customer and leave her waiting.',0,'She waits, then leaves without the biscuits. She doesn’t come back.']],
+  end:'She comes in every Thursday now. Your shelves have never been more accurate.',
+  truth:'Some autistic people say things plainly and don’t look at your face. It isn’t rudeness.',
+  belief:['No eye contact means she isn’t listening.','Some people listen better when they don’t have to look at your face.'],
+  act:'Take the words as they’re meant. Answer plainly. Don’t insist on eye contact.'},
+ {id:'waiting',place:'The waiting room',role:'You’re waiting too.',next:'You’re the next person he walks past.',
+  scene:'Two hours into the wait at a hospital outpatient department. A young man of about twenty walks up and down the corridor, flapping his hands and humming. Each time he passes his mother, he touches her shoulder. The man next to you says loudly, “Can’t you control him?”',
+  o:[['Move your bag so he has room to walk, and say to the man, “He isn’t hurting anyone.”',1,'The man goes back to complaining about the wait instead. Fair enough. Everyone is complaining about the wait.'],
+     ['Nod. It is getting on everyone’s nerves.',0,'His mother asks him to sit. He sits, but the humming gets louder, and so does the man.'],
+     ['Move to another row.',0,'Two more people move too. Now there’s an empty row around his mother.']],
+  end:'His name is called. He walks in ahead of his mother, still humming. He’s been coming to this hospital since he was three.',
+  truth:'Walking, flapping and humming can help someone cope with a long wait, a loud room or big feelings.',
+  belief:['He should be made to sit still.','If it isn’t hurting anyone, it doesn’t need stopping.'],
+  act:'Make room. If someone complains, say calmly, “He isn’t hurting anyone.”'},
+ {id:'preschool',place:'The preschool',role:'You’re his teacher.',next:'You’re the first person who might say something.',
+  scene:'Two months into the school year. One boy, just three, plays alone at the edge of the room, lining up crayons by colour. He doesn’t turn when you call his name, but he turns at the sound of the lunch trolley. He has only a handful of words. His parents are at the gate for pickup.',
+  o:[['Tell them, “Boys talk late. Don’t worry.”',0,'They relax, and wait. Six months later he still has only a handful of words, and they’re still waiting.'],
+     ['Tell them, “I think he might be autistic.”',0,'His mother’s face falls. She hears a label, not a plan, and she doesn’t know who to ask next.'],
+     ['Tell them what you’ve noticed, kindly, and suggest they ask a paediatrician for a developmental assessment.',1,'His father says, “His grandmother said the same thing.” They book an appointment that week.']],
+  end:'He’s still the boy who lines up crayons by colour. His family just got help sooner.',
+  truth:'A worry about a child’s development deserves a check, early. You don’t need to be sure before you ask.',
+  belief:['Boys talk late.','Some do. But few words at three, not answering to his name and playing alone are worth checking.'],
+  act:'Say what you’ve noticed, kindly. Leave labels to the assessment.',link:['index.html#worried','What families can do this week']}];
+const $=id=>document.getElementById(id);
+const screen=$('screen'),place=$('place'),sbody=$('sbody'),you=$('you'),opts=$('opts'),learn=$('learn'),ask=$('ask'),prog=$('prog');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const done=new Set();let cur=0;
+const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const preview=window.FD?FD.preview:location.hash==='#preview';
+document.querySelectorAll('[data-from]').forEach(e=>{if(e.dataset.from>today&&!preview)e.hidden=true});
+prog.innerHTML=M.map((m,i)=>'<button type="button" data-i="'+i+'" aria-label="Moment '+(i+1)+', '+m.place+'"></button>').join('');
+function setProg(){prog.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',done.has(i));b.classList.toggle('at',i===cur);if(i===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
+function freezeAgain(){screen.classList.add('reset');screen.classList.remove('frozen','done','played');void screen.offsetWidth;screen.classList.remove('reset')}
+function into(el){const r=el.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)el.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}
+function show(i,nav){
+ cur=i;const m=M[i];freezeAgain();
+ place.textContent=m.place;
+ sbody.innerHTML='<p class="scene">'+m.scene+'</p>';
+ you.innerHTML='<span>'+m.role+'</span>'+m.next;
+ opts.innerHTML=m.o.map((o,j)=>'<button type="button" class="opt" data-o="'+j+'">'+o[0]+'</button>').join('');
+ learn.hidden=true;learn.innerHTML='';ask.hidden=false;
+ setProg();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>screen.classList.add('frozen')));
+ if(nav){into(screen);place.focus({preventScroll:true});try{history.replaceState(null,'','#'+m.id)}catch(e){}}
+}
+function finale(){
+ freezeAgain();cur=-1;setProg();
+ place.textContent='All seven moments';
+ sbody.innerHTML='<p class="scene">Seven people, seven ordinary moments. You never needed to know who was autistic. You only needed the next ten seconds.</p><button type="button" class="sbtn" id="again">Start again</button><a class="sbtn ghost" href="#second-look">Take a second look</a>';
+ you.textContent='';learn.hidden=true;ask.hidden=true;
+ screen.classList.add('frozen','played','done');
+ into(screen);place.focus({preventScroll:true});
+}
+opts.addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b)return;
+ const m=M[cur],o=m.o[+b.dataset.o];
+ b.classList.add(o[1]?'ok':'no');
+ if(o[1]){
+  sbody.innerHTML='<p class="tag">The moment carries on</p><p class="scene">'+o[2]+'</p><p class="scene">'+m.end+'</p>';
+  screen.classList.add('played','done');done.add(cur);setProg();
+  const last=cur===M.length-1;
+  learn.innerHTML='<div><span class="lab">One true thing</span><p>'+m.truth+'</p></div>'
+   +'<div><span class="lab">A common belief</span><p><s>'+m.belief[0]+'</s> '+m.belief[1]+'</p></div>'
+   +'<div><span class="lab">What you can do</span><p>'+m.act+(m.link?' <a href="'+m.link[0]+'">'+m.link[1]+'</a>':'')+'</p></div>'
+   +'<div class="row" style="margin-top:4px"><button type="button" class="btn" id="nextm">'+(last?'Finish':'Next moment')+'</button></div>';
+  learn.hidden=false;
+ }else{
+  sbody.innerHTML='<p class="tag">Your version</p><p class="scene">'+o[2]+'</p><button type="button" class="sbtn" id="rew">Rewind</button>';
+  screen.classList.add('played');screen.classList.remove('done');
+ }
+ into(screen);
+});
+sbody.addEventListener('click',e=>{
+ if(e.target.id==='rew'){const m=M[cur];sbody.innerHTML='<p class="scene">'+m.scene+'</p>';screen.classList.remove('played');if(done.has(cur))screen.classList.add('done');const f=opts.querySelector('.opt');if(f)f.focus()}
+ if(e.target.id==='again'){done.clear();show(0,true)}
+});
+learn.addEventListener('click',e=>{if(e.target.id==='nextm'){if(cur<M.length-1)show(cur+1,true);else finale()}});
+prog.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,false)});
+const start=Math.max(0,M.findIndex(m=>'#'+m.id===location.hash));
+show(start,false);
+addEventListener('hashchange',()=>{const i=M.findIndex(m=>'#'+m.id===location.hash);if(i>=0&&i!==cur)show(i,true)});
+const t='Pause. Consider. Respond. Seven everyday moments where you’re the next person someone meets: The next ten seconds, from First dot, St. John’s Medical College: '+SITE+'next.html';
+$('send').href='https://wa.me/?text='+encodeURIComponent(t);
+
+}
+}
+</script>
+</body>
+</html>

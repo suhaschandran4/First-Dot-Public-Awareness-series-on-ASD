@@ -20,7 +20,7 @@
 <nav class="fd-top" aria-label="First dot"><div class="fd-row"><span class="fd-lg"><img src="sjmc.png" alt="St. John's Medical College logo"><img src="tya.png" alt="TYA Programme logo"></span><a class="fd-home" href="index.html"><svg class="kol-mark" viewBox="-34 -34 68 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle r="6.5"/><circle cx="15" r="6.5"/><circle cx="-15" r="6.5"/><circle cy="15" r="6.5"/><circle cy="-15" r="6.5"/><g fill="currentColor" stroke="none" opacity=".45"><circle cx="15" cy="15" r="1.8"/><circle cx="-15" cy="15" r="1.8"/><circle cx="15" cy="-15" r="1.8"/><circle cx="-15" cy="-15" r="1.8"/><circle cx="30" r="1.8"/><circle cx="-30" r="1.8"/><circle cy="30" r="1.8"/><circle cy="-30" r="1.8"/></g></svg><span><b>First dot</b><i>autism, from the very start</i></span></a></div></nav>
 <main id="main" class="wrap">
 
-<p class="when">First dot, Wednesday 17 February</p>
+<p class="when" data-when>First dot</p>
 <h1>Two futures</h1>
 <p class="lede">Kabir is autistic. He is autistic in both of these stories. What changes is what the people around him do.</p>
 <style>
@@ -57,10 +57,19 @@
  <p>Child and Adolescent Psychiatry Unit, St. John's Medical College<br>Teenagers and Young Adults with Autism (TYA) Programme, St. John's Research Institute, Bengaluru<br>Write to us: <a href="mailto:tya.stjohns@gmail.com">tya.stjohns@gmail.com</a></p>
  <p style="margin-top:12px;font-family:Lora,Georgia,serif;font-style:italic;font-size:16px;color:#2B2522">We&rsquo;ve spent years teaching autistic children about the world. Now it&rsquo;s time to teach the world about them.</p>
 </footer>
+<script src="days.js"></script>
 <script>
 {
 const SITE='https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FDP=window.FD?FD.piece('futures.html'):null;
+let LOCKED=false;
+if(FDP){
+ const w=document.querySelector('[data-when]');if(w)w.textContent=(w.dataset.prefix||'')+FD.whenLine(FDP);
+ if(!FD.isLive(FDP)){LOCKED=true;document.title='First dot: opens soon';document.getElementById('main').innerHTML=FD.lockHTML(FDP)}
+}
+if(window.FD&&FD.preview)document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(/^[a-z]+[.]html/.test(h))a.setAttribute('href',FD.link(h))});
+if(!LOCKED){
 
 const T=[
  ['2','years','Kabir isn&rsquo;t talking or pointing. The family is told boys talk late. They wait a year, then another.','His parents&rsquo; worry is taken seriously. He&rsquo;s assessed, and while they wait for therapy they learn to follow his lead in play.'],
@@ -69,6 +78,7 @@ const T=[
  ['16','years','He copies others to fit in, and comes home exhausted. Decisions about his future are made without asking him.','He&rsquo;s asked what he wants, and he answers in his own way. He chooses a vocational course in baking.']];
 document.getElementById('tl').innerHTML=T.map(t=>'<div class="age"><p class="n">'+t[0]+'<small>'+t[1]+'</small></p><div class="path a"><i>If everyone waits and watches</i>'+t[2]+'</div><div class="path b"><i>If someone asks early, and listens</i>'+t[3]+'</div></div>').join('');
 
+}
 }
 </script>
 </body>

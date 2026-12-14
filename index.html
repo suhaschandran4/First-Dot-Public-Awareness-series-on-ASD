@@ -73,8 +73,8 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .ways a.first span{color:#4a3a22}
 .ways a.first i{background:#241c12}
 .kol{display:grid;justify-items:center;gap:10px}
-.kol svg{width:min(100%,420px);height:auto;overflow:visible}
-.kol .ln{fill:none;stroke:var(--flour);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s ease-out forwards;animation-delay:var(--d,0s)}
+.kol svg{width:min(100%,520px);height:auto;overflow:visible}
+.kol .ln{fill:none;stroke:var(--flour);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s ease-out forwards;animation-delay:var(--d,0s)}
 @keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.kol .ln{stroke-dashoffset:0}}
 .kol .hit{fill:transparent}
@@ -91,14 +91,30 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .sofar .nx{margin-top:14px}
 .nxl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;color:var(--muted);font-size:15px}
 .nxl b{color:var(--flour);font-weight:600}
+.today{margin-top:22px;max-width:34em;padding:16px 18px;border-radius:18px;background:rgba(243,237,229,.06);box-shadow:inset 0 0 0 1.5px rgba(242,194,123,.6)}
+.today .tlab{font-size:14px;color:var(--muted)}
+.today a{display:block;text-decoration:none;color:var(--flour);margin-top:4px}
+.today b{display:block;font:600 24px/1.25 Lora,Georgia,serif}
+.today span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.today .go{display:inline-block;margin-top:10px;color:var(--gold);font-weight:600}
+.today a:hover b,.today a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+.today .tnext{font-size:14.5px;color:var(--muted);margin-top:10px;border-top:1px solid var(--rule);padding-top:10px}
+.today .tnext b{font-variant-numeric:tabular-nums;color:var(--flour)}
+.sofar .all{margin-top:8px;background:none;border:0;padding:6px 0;color:var(--gold);font:600 14px Inter,system-ui,sans-serif;min-height:40px}
 @media (max-width:820px){.hero{padding-top:40px}.hero .in{grid-template-columns:minmax(0,1fr);gap:28px}}
 </style>
+<style>
+.team{background:#2B2522;color:#F3EDE5;font:14px/1.5 Inter,system-ui,sans-serif;padding:10px 18px;text-align:center;border-bottom:2px solid var(--gold)}
+.team a{color:#F2C27B;font-weight:600;margin:0 6px;white-space:nowrap}
+</style>
+<div class="team" id="team" hidden>Team copy, not the public site. <span id="teammode"></span> <a href="index.html#preview" id="tpv">Open every dot</a> <a href="index.html#live" id="tlv" hidden>Back to today</a> <a href="review.html">Proofread every dot</a></div>
 <section class="hero">
  <div class="in">
   <div>
    <h1>First dot</h1>
    <p class="tag">Autism, from the very start.</p>
-   <p class="lede">Short films, games and cards about autism in young children. For parents, grandparents, relatives and anyone with a small child in their life. A new piece every Wednesday until 2 April.</p>
+   <p class="lede">Short films, games and cards about autism in young children. For parents, grandparents, relatives and anyone with a small child in their life. <span id="rhythm">A new dot every day from Christmas Day until 2 April, World Autism Awareness Day.</span></p>
+   <div class="today" id="today" hidden><p class="tlab" id="tlab">Today&rsquo;s dot</p><a id="tlink" href="#"><b id="ttitle"></b><span id="tkind"></span><span class="go">Open it</span></a><p class="tnext" id="tnext"></p></div>
    <nav class="ways" aria-label="Where to start">
     <a class="first" href="#worried"><b>I'm worried about a child</b><span>Next steps for where you are right now</span><i></i></a>
     <a href="#teach-two"><b>I want to understand autism</b><span>A two-minute film, five true things and two games</span><i></i></a>
@@ -107,7 +123,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
   </div>
   <div class="kol">
    <svg id="kolam" viewBox="-200 -200 400 400" role="group" aria-label="The First dot kolam. Each lit dot is one piece of the series."></svg>
-   <p id="dotlabel" aria-live="polite">Every kolam starts with one dot. Each lit dot here is one piece. Tap a dot to open it.</p>
+   <p id="dotlabel" aria-live="polite">Every kolam starts with one dot. Each lit dot here is one piece, and a new one lights up every day. Tap a dot to open it.</p>
    <div class="sofar">
     <p>Released so far</p>
     <ol id="sofar">
@@ -434,12 +450,12 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
   <div>
    <h2>Why we made this</h2>
    <div class="next">
-    <p><b>A new dot every Wednesday</b>, until World Autism Awareness Day on 2 April.</p>
+    <p><b>A new dot every day</b>, until World Autism Awareness Day on 2 April.</p>
     <p><b>For teenagers:</b> Unfiltered, our weekly film series, every Friday from 8 January.</p>
    </div>
    <div class="how">
     <h3>How we make First dot</h3>
-    <p>Every piece is checked by the clinicians of the Child and Adolescent Psychiatry Unit before it goes out, and each page says when it was last reviewed.</p>
+    <p>Every piece is checked by the clinicians of the Child and Adolescent Psychiatry Unit before it goes out.</p>
     <p>The people in our films and games are made up. The situations come from what families tell us.</p>
     <p>We want autistic young people from our TYA Programme, and families from our parent and grandparent groups, to shape what comes next.</p>
     <p>We don't ask for names, phone numbers or anything about any child. The games run on your phone and send nothing to us.</p>
@@ -448,7 +464,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
   </div>
   <div class="note">
    <p>Many families we meet in our clinic were first told to wait and watch. They heard that he'll talk when he's ready, or that the phone is to blame. The months went by. Help works best when it starts early, and it still helps at every age after that.</p>
-   <p>First dot is how we hope to reach families sooner, before they get to us. Every Wednesday we'll add one short piece: a film, a game, a card or a grandparent's voice note. Each piece is a dot, and over the weeks they'll make a kolam.</p>
+   <p>First dot is how we hope to reach families sooner, before they get to us. Every day until 2 April we'll add one short piece: a myth to bust, a small story, something to try at home, a question families ask. Each piece is a dot, and day by day they make a kolam.</p>
    <p>We're asking for one thing. Learn it, then teach two people.</p>
    <p class="sign">Child and Adolescent Psychiatry Unit, St. John's Medical College<br>Teenagers and Young Adults with Autism (TYA) Programme, St. John's Research Institute, Bengaluru</p>
   </div>
@@ -482,26 +498,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
  </div>
 </footer>
 
-<script type="application/json" id="pieces">
-{"pieces":[
- {"date":"2026-12-16","href":"#teach-two","title":"Teach two","kind":"a two-minute film","type":"film"},
- {"date":"2026-12-16","href":"#five-true-things","title":"Five true things","kind":"a card to save and send","type":"card"},
- {"date":"2026-12-16","href":"#wait-and-watch","title":"Wait and watch","kind":"a two-minute game","type":"game"},
- {"date":"2026-12-16","href":"#one-hundred-trillion","title":"One hundred trillion autistic people","kind":"meet someone new","type":"game"},
- {"date":"2026-12-16","href":"#worried","title":"Worried about a child?","kind":"next steps for families","type":"next steps"},
- {"date":"2026-12-23","href":"receipt.html","title":"The receipt","kind":"what waiting costs a family","type":"card"},
- {"date":"2026-12-30"},
- {"date":"2027-01-06","href":"rumour.html","title":"The rumour lab","kind":"how a forward grows","type":"interactive"},
- {"date":"2027-01-13","href":"kannada.html","title":"Five true things in Kannada","kind":"ಐದು ಸತ್ಯ ಸಂಗತಿಗಳು","type":"Kannada"},
- {"date":"2027-01-20","href":"second.html","title":"The second sentence","kind":"what to say after someone tells you their child is autistic","type":"interactive"},
- {"date":"2027-01-27"},
- {"date":"2027-02-03","href":"bystander.html","title":"The 30-second bystander","kind":"what to do when someone is in distress in public","type":"interactive"},
- {"date":"2027-02-10","href":"room.html","title":"Change the room: a hospital visit","kind":"small changes that make a visit possible","type":"interactive"},
- {"date":"2027-02-17","href":"futures.html","title":"Two futures","kind":"the same child, two paths","type":"story"},
- {"date":"2027-02-24"},{"date":"2027-03-03"},{"date":"2027-03-10"},{"date":"2027-03-17"},{"date":"2027-03-24"},{"date":"2027-03-31"},
- {"date":"2027-04-02","label":"2 April, World Autism Awareness Day"}
-]}
-</script>
+<script src="days.js"></script>
 <script>
 {
 const NS='http://www.w3.org/2000/svg', SP=56, R=20;
@@ -509,35 +506,55 @@ const SITE='https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-o
 const shareable=true;
 const pageURL=SITE;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let M={pieces:[]};
-try{M=JSON.parse(document.getElementById('pieces').textContent)}catch(e){}
-const now=new Date(), today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
-const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const dmy=iso=>{const[y,m,d]=iso.split('-').map(Number);return d+' '+MONTHS[m-1]};
-const wdm=p=>{if(p.label)return p.label;const[y,m,d]=p.date.split('-').map(Number);return DAYS[new Date(y,m-1,d).getDay()]+' '+d+' '+MONTHS[m-1]};
+const F=window.FD, today=F.today, cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const plain=s=>{const d=document.createElement('div');d.innerHTML=s;return d.textContent};
 
+/* the rhythm line and today's dot */
+{
+ const st=F.DAILY_START, nm=st.slice(5)==='12-25'?'Christmas Day':st.slice(5)==='01-01'?'New Year’s Day':F.nice(st);
+ document.getElementById('rhythm').textContent=today<st?'From '+nm+', a new dot every day until 2 April, World Autism Awareness Day.':today>=F.FINALE?'One dot a day, from 16 December to 2 April. The kolam is complete.':'A new dot every day until 2 April, World Autism Awareness Day.';
+ const T=F.latest();
+ if(T){
+  document.getElementById('tlab').textContent=(T.date===today?'Today’s dot':'Latest dot')+': dot '+T.n+' of '+F.total;
+  document.getElementById('tlink').href=F.link(T.href);
+  document.getElementById('ttitle').textContent=plain(T.title);
+  document.getElementById('tkind').textContent=cap(T.type===T.kind?T.type:T.kind);
+  const N=F.pieces.find(p=>!F.isLive(p)), tn=document.getElementById('tnext');
+  if(!N)tn.textContent='Every dot is open. The kolam is complete.';
+  else if(N.date===F.add(today,1))tn.innerHTML='The next dot opens in <b id="tcd">'+F.countdown(F.untilNext())+'</b>';
+  else tn.textContent='The next dot opens on '+F.nice(N.date)+'.';
+  document.getElementById('today').hidden=false;
+  setInterval(()=>{const e=document.getElementById('tcd');if(e){const ms=F.untilNext();e.textContent=F.countdown(ms);if(ms<=1000)setTimeout(()=>location.reload(),1500)}},1000);
+ }
+}
+
+addEventListener('hashchange',()=>{if(/^#(preview|live)$/.test(location.hash))location.reload()});
+if(!/github\.io$/.test(location.hostname)){document.getElementById('team').hidden=false;document.getElementById('teammode').textContent=F.preview?'Showing every dot, as if it were 2 April.':'Showing what the public sees today.';document.getElementById('tpv').hidden=F.preview;document.getElementById('tlv').hidden=!F.preview}
 /* the kolam */
 const svg=document.getElementById('kolam'), label=document.getElementById('dotlabel'), base=label.textContent;
 const key=a=>a.join(','), man=a=>Math.abs(a[0])+Math.abs(a[1]);
 const ang=a=>(Math.atan2(a[0],-a[1])+2*Math.PI)%(2*Math.PI);
-const all=[];for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(Math.abs(i)+Math.abs(j)<=3)all.push([i,j]);
+let RAD=0;while(2*RAD*(RAD+1)+1<F.pieces.length)RAD++;
+const all=[];for(let j=-RAD;j<=RAD;j++)for(let i=-RAD;i<=RAD;i++)if(Math.abs(i)+Math.abs(j)<=RAD)all.push([i,j]);
 const spiral=all.slice().sort((a,b)=>man(a)-man(b)||ang(a)-ang(b));
-const P=M.pieces.map((p,n)=>({...p,at:spiral[n]})).filter(p=>p.at);
-const LAUNCH='2026-12-16', preview=location.hash==='#preview';
-const isLive=p=>p.href&&(p.date<=today||p.date<=LAUNCH||preview);
-const live=P.filter(isLive), soon=P.filter(p=>!isLive(p)&&p.date>today);
-const liveSet=new Set(live.map(p=>key(p.at))), soonSet=new Set(soon.map(p=>key(p.at)));
+const V=RAD*SP+44;svg.setAttribute('viewBox',(-V)+' '+(-V)+' '+(2*V)+' '+(2*V));
+const P=F.pieces.map((p,n)=>({...p,at:spiral[n]}));
+const live=P.filter(p=>F.isLive(p)), soon=P.filter(p=>!F.isLive(p));
+const extra=F.isLive(P[P.length-1])?spiral.slice(P.length):[];
+const litAt=live.map(p=>p.at).concat(extra);
+const liveSet=new Set(litAt.map(key)), soonSet=new Set(soon.map(p=>key(p.at)));
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
 const xy=a=>[a[0]*SP,a[1]*SP];
 const defs=el('defs',{}), gr=el('radialGradient',{id:'glow'},defs);
 el('stop',{offset:'0','stop-color':'#f3b860','stop-opacity':'.55'},gr);el('stop',{offset:'1','stop-color':'#f3b860','stop-opacity':'0'},gr);
 el('circle',{cx:0,cy:0,r:58,fill:'url(#glow)'});
 for(const a of all){if(liveSet.has(key(a))||soonSet.has(key(a)))continue;const[x,y]=xy(a);el('circle',{cx:x,cy:y,r:2.4,fill:'#8f857b'})}
+const step=Math.min(.22,2.6/Math.max(1,litAt.length));
 let d=0.15;
 const lines=el('g',{});
-for(const p of live){const[x,y]=xy(p.at);el('circle',{cx:x,cy:y,r:R,class:'ln',pathLength:1,style:'--d:'+d.toFixed(2)+'s'},lines);d+=0.22}
-for(const a of live)for(const b of live){
- const A=a.at,B=b.at;if(key(B)<=key(A)||man([A[0]-B[0],A[1]-B[1]])!==1)continue;
+for(const a of litAt){const[x,y]=xy(a);el('circle',{cx:x,cy:y,r:R,class:'ln',pathLength:1,style:'--d:'+d.toFixed(2)+'s'},lines);d+=step}
+for(const A of litAt)for(const B of litAt){
+ if(key(B)<=key(A)||man([A[0]-B[0],A[1]-B[1]])!==1)continue;
  const[ax,ay]=xy(A),[bx,by]=xy(B),ux=(bx-ax)/SP,uy=(by-ay)/SP;
  for(const sg of[1,-1]){
   const th=44*Math.PI/180*sg,c=Math.cos(th),s=Math.sin(th);
@@ -547,27 +564,34 @@ for(const a of live)for(const b of live){
  }
 }
 const say=h=>{label.innerHTML=h}, reset=()=>{label.textContent=base};
+for(const a of extra){const[x,y]=xy(a);el('circle',{cx:x,cy:y,r:3.6,fill:'#f3ede5'})}
 for(const p of live){
  const[x,y]=xy(p.at);
  el('circle',{cx:x,cy:y,r:3.6,fill:'#f3ede5'});
- const a=el('a',{href:p.href,class:'dot','aria-label':p.title+', '+p.kind});
+ const a=el('a',{href:F.link(p.href),class:'dot','aria-label':'Dot '+p.n+': '+plain(p.title)+', '+p.kind});
  el('circle',{cx:x,cy:y,r:R+7,class:'ring'},a);el('circle',{cx:x,cy:y,r:R+8,class:'hit'},a);
- const h='<b>'+esc(p.title)+'</b>, '+esc(p.kind)+'.';
+ const h='<b>Dot '+p.n+': '+esc(plain(p.title))+'</b>, '+esc(p.kind)+'.';
  a.addEventListener('mouseenter',()=>say(h));a.addEventListener('focus',()=>say(h));
  a.addEventListener('mouseleave',reset);a.addEventListener('blur',reset);
 }
 for(const s of soon){
  const[x,y]=xy(s.at);
- const t=s.title?': '+s.title:'';
- const gg=el('g',{class:'dot',tabindex:0,role:'img','aria-label':'Coming on '+wdm(s)+t});
+ const gg=el('g',{class:'dot',tabindex:0,role:'img','aria-label':'Dot '+s.n+' opens on '+F.nice(s.date)});
  el('circle',{cx:x,cy:y,r:3,fill:'#cdc4b9',opacity:.75},gg);el('circle',{cx:x,cy:y,r:18,class:'hit'},gg);
- const h='Coming on <b>'+esc(wdm(s))+'</b>'+esc(t)+'.';
+ const h='Dot '+s.n+' opens on <b>'+esc(F.nice(s.date))+'</b>.';
  for(const ev of['mouseenter','focus','click'])gg.addEventListener(ev,()=>say(h));
  gg.addEventListener('mouseleave',reset);gg.addEventListener('blur',reset);
 }
-if(live.length)document.getElementById('sofar').innerHTML=live.map(p=>'<li><a href="'+esc(p.href)+'">'+esc(p.title)+'</a> <small>'+esc(p.type)+', '+dmy(p.date)+'</small></li>').join('');
-const nx=soon.filter(p=>p.title).slice(0,3);
-if(nx.length){document.getElementById('nxh').hidden=false;document.getElementById('next').innerHTML=nx.map(p=>'<li>'+dmy(p.date)+': <b>'+esc(p.title)+'</b></li>').join('')}
+{
+ const so=document.getElementById('sofar'), rev=live.slice().reverse();
+ const li=p=>'<li><a href="'+esc(F.link(p.href))+'">'+esc(plain(p.title))+'</a> <small>'+esc(p.type)+', '+F.short(p.date)+'</small></li>';
+ const fill=n=>{so.innerHTML=rev.slice(0,n).map(li).join('')};
+ if(rev.length){so.setAttribute('reversed','');so.setAttribute('start',String(rev.length));fill(6);
+  if(rev.length>6){const b=document.createElement('button');b.type='button';b.className='all';b.textContent='Show all '+rev.length+' dots';b.setAttribute('aria-expanded','false');
+   b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';fill(open?6:rev.length);b.setAttribute('aria-expanded',String(!open));b.textContent=open?'Show all '+rev.length+' dots':'Show fewer'});so.after(b)}}
+ const nx=soon.slice(0,3);
+ if(nx.length){document.getElementById('nxh').hidden=false;document.getElementById('next').innerHTML=nx.map(p=>'<li>'+(p.date===F.add(today,1)?'Tomorrow':F.nice(p.date))+': <b>'+(p.fmt?esc(cap(p.type)):'a surprise')+'</b></li>').join('')}
+}
 
 /* the film: low-data version */
 const vid=document.querySelector('.film video'), low=document.getElementById('low');

@@ -37,7 +37,7 @@ main .when{font-style:normal}
 <nav class="fd-top" aria-label="First dot"><div class="fd-row"><span class="fd-lg"><img src="sjmc.png" alt="St. John's Medical College logo"><img src="tya.png" alt="TYA Programme logo"></span><a class="fd-home" href="index.html"><svg class="kol-mark" viewBox="-34 -34 68 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle r="6.5"/><circle cx="15" r="6.5"/><circle cx="-15" r="6.5"/><circle cy="15" r="6.5"/><circle cy="-15" r="6.5"/><g fill="currentColor" stroke="none" opacity=".45"><circle cx="15" cy="15" r="1.8"/><circle cx="-15" cy="15" r="1.8"/><circle cx="15" cy="-15" r="1.8"/><circle cx="-15" cy="-15" r="1.8"/><circle cx="30" r="1.8"/><circle cx="-30" r="1.8"/><circle cy="30" r="1.8"/><circle cy="-30" r="1.8"/></g></svg><span><b>First dot</b><i>autism, from the very start</i></span></a></div></nav>
 <main id="main" class="wrap">
 
-<p class="when">ಮೊದಲ ಚುಕ್ಕಿ (First dot), ಬುಧವಾರ, 13 ಜನವರಿ</p>
+<p class="when" data-when data-prefix="ಮೊದಲ ಚುಕ್ಕಿ (First dot). ">ಮೊದಲ ಚುಕ್ಕಿ (First dot)</p>
 <h1>ಐದು ಸತ್ಯ ಸಂಗತಿಗಳು</h1>
 <p class="lede">ಆಟಿಸಂ ಬಗ್ಗೆ ಎಲ್ಲರೂ ತಿಳಿದಿರಬೇಕಾದ ಐದು ವಿಷಯಗಳು. ಕಲಿಯಿರಿ, ನಂತರ ಇಬ್ಬರಿಗೆ ಕಲಿಸಿ.</p>
 <p class="note" lang="en"><a href="index.html#five-true-things">Read in English</a></p>
@@ -64,10 +64,19 @@ main .when{font-style:normal}
  <p>ಮಕ್ಕಳ ಮತ್ತು ಹದಿಹರೆಯದವರ ಮನೋವೈದ್ಯಕೀಯ ಘಟಕ, ಸೇಂಟ್ ಜಾನ್ಸ್ ವೈದ್ಯಕೀಯ ಕಾಲೇಜು, ಬೆಂಗಳೂರು<br><br>Child and Adolescent Psychiatry Unit, St. John's Medical College<br>Teenagers and Young Adults with Autism (TYA) Programme, St. John's Research Institute, Bengaluru<br>Write to us: <a href="mailto:tya.stjohns@gmail.com">tya.stjohns@gmail.com</a></p>
  <p style="margin-top:12px;font-family:Lora,Georgia,serif;font-style:italic;font-size:16px;color:#2B2522">ನಾವು ವರ್ಷಗಳ ಕಾಲ ಆಟಿಸಂ ಇರುವ ಮಕ್ಕಳಿಗೆ ಜಗತ್ತಿನ ಬಗ್ಗೆ ಕಲಿಸಿದ್ದೇವೆ. ಈಗ ಜಗತ್ತಿಗೆ ಅವರ ಬಗ್ಗೆ ಕಲಿಸುವ ಸಮಯ.<br><span lang="en">We&rsquo;ve spent years teaching autistic children about the world. Now it&rsquo;s time to teach the world about them.</span></p>
 </footer>
+<script src="days.js"></script>
 <script>
 {
 const SITE='https://suhaschandran4.github.io/First-Dot-Public-Awareness-series-on-ASD/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FDP=window.FD?FD.piece('kannada.html'):null;
+let LOCKED=false;
+if(FDP){
+ const w=document.querySelector('[data-when]');if(w)w.textContent=(w.dataset.prefix||'')+FD.whenLine(FDP);
+ if(!FD.isLive(FDP)){LOCKED=true;document.title='First dot: opens soon';document.getElementById('main').innerHTML=FD.lockHTML(FDP)}
+}
+if(window.FD&&FD.preview)document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(/^[a-z]+[.]html/.test(h))a.setAttribute('href',FD.link(h))});
+if(!LOCKED){
 
 const TXT='ಆಟಿಸಂ ಬಗ್ಗೆ ಐದು ಸತ್ಯ ಸಂಗತಿಗಳು\n1. ಆಟಿಸಂ ಯಾರ ತಪ್ಪೂ ಅಲ್ಲ. ಮಗುವಿನ ಮಿದುಳು ಆರಂಭದ ದಿನಗಳಲ್ಲಿ ಬೆಳೆಯುವ ರೀತಿಯಿಂದ ಇದು ಬರುತ್ತದೆ. ಇದಕ್ಕೆ ವಂಶವಾಹಿ ಮತ್ತು ಪರಿಸರದ ಹಲವು ಅಂಶಗಳು ಕಾರಣ. ಇದು ಪೋಷಕರ ಪಾಲನೆಯಿಂದ ಬರುವುದಿಲ್ಲ, ಲಸಿಕೆಗಳಿಂದಲೂ ಬರುವುದಿಲ್ಲ. ಮೊಬೈಲ್ ಫೋನ್‌ನಿಂದ ಬರುತ್ತದೆ ಎಂಬುದಕ್ಕೆ ಯಾವುದೇ ಆಧಾರವಿಲ್ಲ.\n2. ಆಟಿಸಂ ಇರುವ ಪ್ರತಿಯೊಬ್ಬರೂ ಬೇರೆ ಬೇರೆ. ಕೆಲವರು ದಿನವಿಡೀ ಮಾತನಾಡುತ್ತಾರೆ. ಕೆಲವರು ಮಾತಿಲ್ಲದೆ, ಸನ್ನೆ, ಚಿತ್ರಗಳು ಅಥವಾ ಸಾಧನದ ಮೂಲಕ ತಮ್ಮ ಮನಸ್ಸಿನ ಮಾತು ಹೇಳುತ್ತಾರೆ. ಪ್ರತಿಯೊಬ್ಬರಿಗೂ ಅವರದೇ ಸಾಮರ್ಥ್ಯಗಳು, ಅವರದೇ ಅಗತ್ಯಗಳು ಇರುತ್ತವೆ.\n3. ಕಾದು ನೋಡಬೇಡಿ. ಬೇಗ ಕೇಳಿ. ಹೆಸರು ಕರೆದಾಗ ತಿರುಗಿ ನೋಡುತ್ತಿಲ್ಲವೇ? ಬೆರಳು ತೋರಿಸುತ್ತಿಲ್ಲವೇ? ಇನ್ನೂ ಮಾತನಾಡುತ್ತಿಲ್ಲವೇ? ಇದಕ್ಕೆ ಕಿವಿ ಸರಿಯಾಗಿ ಕೇಳಿಸದಿರುವುದು ಸೇರಿದಂತೆ ಬೇರೆ ಕಾರಣಗಳೂ ಇರಬಹುದು. ಅದಕ್ಕಾಗಿಯೇ ವೈದ್ಯರನ್ನು ಕೇಳಿ. ಖಚಿತವಾಗುವವರೆಗೆ ಕಾಯಬೇಕಿಲ್ಲ.\n4. ಮೆಲ್ಟ್‌ಡೌನ್ (ತೀವ್ರ ತಳಮಳ) ತುಂಟತನವಲ್ಲ. ಎಲ್ಲವೂ ಒಮ್ಮೆಗೇ ಅತಿಯಾದಾಗ, ಅದನ್ನು ಹೇಳಲು ದಾರಿ ಇಲ್ಲದಾಗ ಆಗುವ ಸಂಕಟ ಅದು. ಜಾಗ ಕೊಡಿ, ಶಬ್ದ ಕಡಿಮೆ ಮಾಡಿ, ಏನು ಸಹಾಯ ಮಾಡುತ್ತದೆ ಎಂದು ಕೇಳಿ.\n5. ಅವರ ಬಗ್ಗೆ ಅಲ್ಲ, ಅವರೊಂದಿಗೆ ಮಾತನಾಡಿ. ಅವರನ್ನೂ ಸೇರಿಸಿಕೊಳ್ಳಿ, ಅವರ ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯಿರಿ, ಅವರು ಮಾತು ಹೇಳುವ ಪ್ರತಿಯೊಂದು ರೀತಿಯನ್ನೂ ಗೌರವಿಸಿ.\nಈ ಐದು ಸಂಗತಿಗಳನ್ನು ಕಲಿಯಿರಿ. ಇಬ್ಬರಿಗೆ ಕಲಿಸಿ.\nಮೊದಲ ಚುಕ್ಕಿ (First dot), ಸೇಂಟ್ ಜಾನ್ಸ್ ವೈದ್ಯಕೀಯ ಕಾಲೇಜು, ಬೆಂಗಳೂರು: '+SITE+'kannada.html';
 document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(TXT);
@@ -76,6 +85,7 @@ document.getElementById('copy').addEventListener('click',async()=>{try{await nav
 document.querySelectorAll('[data-audio]').forEach(el=>{const src=el.dataset.audio;
  fetch(src,{method:'HEAD'}).then(r=>{if(r.ok){el.innerHTML='<p class="lab">ಅಜ್ಜ ಅಜ್ಜಿಯರ ಧ್ವನಿಯಲ್ಲಿ ಕೇಳಿ</p><audio controls preload="none" src="'+src+'"></audio>';el.hidden=false}}).catch(()=>{})});
 
+}
 }
 </script>
 </body>
